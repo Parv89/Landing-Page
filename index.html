@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Membership Landing Page</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background-color: #090909;
+      --surface-color: #151515;
+      --text-color: #f5f1e8;
+      --primary-action: #ff5a1f;
+      --secondary-action: #b8ff60;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 90, 31, 0.18), transparent 26%),
+        radial-gradient(circle at 85% 15%, rgba(184, 255, 96, 0.12), transparent 22%),
+        radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.05), transparent 25%),
+        linear-gradient(135deg, #050505 0%, #101010 45%, #090909 100%);
+      color: var(--text-color);
+      font-family: 'Manrope', sans-serif;
+      overflow: hidden;
+    }
+
+    .brand-font {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .page-shell {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+      position: relative;
+      isolation: isolate;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      background-position: center center;
+    }
+
+    .ambient-ring,
+    .ambient-ring-2 {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(12px);
+      opacity: 0.6;
+      pointer-events: none;
+      animation: drift 11s ease-in-out infinite;
+    }
+
+    .ambient-ring {
+      top: 7%;
+      right: 8%;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255, 90, 31, 0.55);
+      box-shadow: 0 0 80px rgba(255, 90, 31, 0.22), inset 0 0 30px rgba(255, 90, 31, 0.12);
+    }
+
+    .ambient-ring-2 {
+      bottom: 10%;
+      left: 6%;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(184, 255, 96, 0.45);
+      box-shadow: 0 0 60px rgba(184, 255, 96, 0.16), inset 0 0 24px rgba(184, 255, 96, 0.12);
+      animation-delay: -3s;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card,
+    .plan-card,
+    .stat-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+      backdrop-filter: blur(8px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .feature-card:hover,
+    .plan-card:hover,
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero-image-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at top, rgba(255, 90, 31, 0.28), transparent 40%),
+        linear-gradient(135deg, #1a1a1a 0%, #090909 100%);
+      min-height: 420px;
+    }
+
+    .hero-image-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 0 35%, rgba(255,255,255,0.10) 50%, transparent 65% 100%);
+      transform: translateX(-120%);
+      animation: sheen 5.6s linear infinite;
+    }
+
+    .outline-number {
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+      color: transparent;
+    }
+
+    .pulse-dot {
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .stagger {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 0.9s ease forwards;
+    }
+
+    .stagger:nth-child(1) { animation-delay: 0.1s; }
+    .stagger:nth-child(2) { animation-delay: 0.22s; }
+    .stagger:nth-child(3) { animation-delay: 0.34s; }
+    .stagger:nth-child(4) { animation-delay: 0.46s; }
+    .stagger:nth-child(5) { animation-delay: 0.58s; }
+    .stagger:nth-child(6) { animation-delay: 0.70s; }
+
+    .float-card {
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    .float-card.delay {
+      animation-delay: -2s;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .primary-btn:focus-visible,
+    .secondary-btn:focus-visible,
+    .nav-link:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    .section-title-line {
+      background: linear-gradient(90deg, var(--primary-action), rgba(255,255,255,0.12));
+      height: 1px;
+    }
+
+    @keyframes riseIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-16px) translateX(10px) scale(1.03); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(184, 255, 96, 0.45);
+      }
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 14px rgba(184, 255, 96, 0);
+      }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes sheen {
+      100% { transform: translateX(120%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="page-shell h-full w-full">
+   <div class="ambient-ring"></div>
+   <div class="ambient-ring-2"></div>
+   <header class="relative z-10">
+    <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 lg:px-10" aria-label="Main navigation">
+     <div class="flex items-center gap-3">
+      <div id="logoMark" class="flex h-11 w-11 items-center justify-center rounded-2xl text-black shadow-lg" style="background-color: var(--primary-action);"><i data-lucide="dumbbell" class="h-5 w-5"></i>
+      </div>
+      <div>
+       <div class="brand-font text-lg font-extrabold tracking-[0.22em] uppercase">
+        IRON PULSE
+       </div>
+       <div class="text-xs uppercase tracking-[0.28em] text-white/55">
+        Elite Training Club
+       </div>
+      </div>
+     </div>
+     <div class="hidden items-center gap-7 md:flex"><a href="#benefits" class="nav-link text-sm uppercase tracking-[0.2em] text-white/75 hover:text-white">Benefits</a> <a href="#plans" class="nav-link text-sm uppercase tracking-[0.2em] text-white/75 hover:text-white">Plans</a> <a href="#results" class="nav-link text-sm uppercase tracking-[0.2em] text-white/75 hover:text-white">Results</a>
+     </div><button id="navJoinBtn" class="secondary-btn rounded-full border px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-black" style="background-color: var(--secondary-action); border-color: rgba(255,255,255,0.1);"> Start Today </button>
+    </nav>
+   </header>
+   <main class="relative z-10">
+    <section class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 pb-16 pt-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-10 lg:pb-24">
+     <div class="space-y-8">
+      <div class="stagger inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/85 backdrop-blur"><span class="pulse-dot inline-block h-2.5 w-2.5 rounded-full" style="background-color: var(--secondary-action);"></span> <span id="heroBadge" class="uppercase tracking-[0.2em]">Built for strength, cardio, and confidence</span>
+      </div>
+      <div class="space-y-5">
+       <h1 id="heroTitle" class="stagger brand-font max-w-4xl text-5xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">Train hard.<br>
+         Feel <span style="color: var(--primary-action);">unstoppable.</span></h1>
+       <p id="heroSubtitle" class="stagger max-w-2xl text-lg leading-8 text-white/72 sm:text-xl">Premium equipment, expert coaching, high-energy classes, and a gym atmosphere designed to keep you motivated every single day.</p>
+      </div>
+      <div class="stagger flex flex-col gap-4 sm:flex-row"><button id="primaryCta" class="primary-btn inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-extrabold uppercase tracking-[0.22em] text-black shadow-2xl" style="background-color: var(--primary-action);"> <i data-lucide="arrow-right" class="h-4 w-4"></i> <span id="primaryButtonText">Join now</span> </button> <a href="#plans" class="secondary-btn inline-flex items-center justify-center gap-3 rounded-full border border-white/12 bg-white/5 px-7 py-4 text-sm font-extrabold uppercase tracking-[0.22em] text-white backdrop-blur"> <i data-lucide="sparkles" class="h-4 w-4"></i> <span id="secondaryButtonText">See plans</span> </a>
+      </div>
+      <div class="stagger grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+       <div class="stat-card rounded-3xl p-5">
+        <div class="outline-number brand-font text-4xl font-extrabold">
+         24/7
+        </div>
+        <p class="mt-2 text-sm uppercase tracking-[0.2em] text-white/65">Access</p>
+       </div>
+       <div class="stat-card rounded-3xl p-5">
+        <div class="outline-number brand-font text-4xl font-extrabold">
+         50+
+        </div>
+        <p class="mt-2 text-sm uppercase tracking-[0.2em] text-white/65">Weekly classes</p>
+       </div>
+       <div class="stat-card rounded-3xl p-5">
+        <div class="outline-number brand-font text-4xl font-extrabold">
+         12
+        </div>
+        <p class="mt-2 text-sm uppercase tracking-[0.2em] text-white/65">Expert coaches</p>
+       </div>
+      </div>
+     </div>
+     <div class="stagger">
+      <div class="hero-image-frame p-5 sm:p-7">
+       <div class="grid h-full grid-cols-1 gap-5">
+        <div class="flex items-start justify-between">
+         <div class="float-card rounded-3xl border border-white/10 bg-black/35 px-5 py-4 backdrop-blur">
+          <p class="text-xs uppercase tracking-[0.22em] text-white/55">Member energy</p>
+          <div class="mt-2 flex items-end gap-3"><span class="brand-font text-4xl font-extrabold" style="color: var(--secondary-action);">98%</span> <span class="pb-1 text-sm text-white/65">retention rate</span>
+          </div>
+         </div>
+         <div class="float-card delay rounded-3xl border border-white/10 bg-white/6 px-4 py-4 backdrop-blur">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-white/70"><i data-lucide="activity" class="h-4 w-4"></i> Live coaching
+          </div>
+         </div>
+        </div>
+        <div class="flex flex-1 items-center justify-center">
+         <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-white/6 to-white/0">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,90,31,0.18),transparent_42%)]"></div>
+          <div class="relative flex flex-col items-center text-center">
+           <div class="mb-4 flex h-28 w-28 items-center justify-center rounded-full border border-white/10 bg-black/30 shadow-2xl sm:h-32 sm:w-32"><i data-lucide="flame" class="h-12 w-12 sm:h-14 sm:w-14" style="color: var(--primary-action);"></i>
+           </div>
+           <p class="brand-font text-3xl font-extrabold uppercase tracking-[0.14em] sm:text-4xl">Push beyond</p>
+           <p class="mt-3 max-w-sm text-sm leading-7 text-white/70 sm:text-base">Smart training zones, recovery spaces, and a premium performance environment.</p>
+          </div>
+          <div class="absolute bottom-5 left-5 rounded-3xl border border-white/10 bg-black/35 px-5 py-4 backdrop-blur">
+           <p class="text-xs uppercase tracking-[0.22em] text-white/55">HIIT / Strength / Mobility</p>
+           <p class="mt-2 text-lg font-bold text-white">All-in-one fitness experience</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="benefits" class="mx-auto w-full max-w-7xl px-6 py-8 lg:px-10">
+     <div class="mb-8 flex items-center gap-4">
+      <div class="section-title-line w-20"></div>
+      <p class="text-sm uppercase tracking-[0.28em] text-white/55">Why members stay</p>
+     </div>
+     <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <article class="feature-card stagger rounded-[28px] p-7">
+       <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl text-black" style="background-color: var(--secondary-action);"><i data-lucide="zap" class="h-5 w-5"></i>
+       </div>
+       <h2 class="brand-font text-2xl font-bold uppercase">High-performance spaces</h2>
+       <p class="mt-3 text-white/70 leading-7">From free weights to functional zones, every area is built to support serious progress without the usual crowding.</p>
+      </article>
+      <article class="feature-card stagger rounded-[28px] p-7">
+       <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl text-black" style="background-color: var(--primary-action);"><i data-lucide="user-check" class="h-5 w-5"></i>
+       </div>
+       <h2 class="brand-font text-2xl font-bold uppercase">Expert coaching</h2>
+       <p class="mt-3 text-white/70 leading-7">Get support from trainers who know how to build real routines, better form, and results that last.</p>
+      </article>
+      <article class="feature-card stagger rounded-[28px] p-7">
+       <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl text-black" style="background-color: var(--secondary-action);"><i data-lucide="heart-pulse" class="h-5 w-5"></i>
+       </div>
+       <h2 class="brand-font text-2xl font-bold uppercase">Recovery matters</h2>
+       <p class="mt-3 text-white/70 leading-7">Stretch zones, mobility tools, and a balanced training setup help you stay consistent and feel stronger week after week.</p>
+      </article>
+     </div>
+    </section>
+    <section id="plans" class="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
+     <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+      <div>
+       <p class="text-sm uppercase tracking-[0.28em] text-white/55">Memberships</p>
+       <h2 id="plansTitle" class="brand-font mt-3 text-4xl font-extrabold uppercase sm:text-5xl">Choose the plan that fits your grind</h2>
+      </div>
+      <p id="plansSubtitle" class="max-w-2xl text-white/70 leading-8">Flexible options for beginners, dedicated lifters, and anyone ready to level up with a premium training experience.</p>
+     </div>
+     <div class="mt-10 grid grid-cols-1 gap-5 xl:grid-cols-3">
+      <article class="plan-card rounded-[30px] p-7">
+       <p class="text-sm uppercase tracking-[0.24em] text-white/55">Starter</p>
+       <h3 class="brand-font mt-4 text-3xl font-extrabold uppercase">$29<span class="text-lg text-white/55">/mo</span></h3>
+       <ul class="mt-6 space-y-4 text-white/75">
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Full gym access</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Locker room access</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Intro program</li>
+       </ul><button class="secondary-btn mt-8 w-full rounded-full border border-white/10 bg-white/5 px-5 py-4 text-sm font-bold uppercase tracking-[0.2em]"> Pick Starter </button>
+      </article>
+      <article class="plan-card relative rounded-[30px] p-7 ring-1" style="border-color: rgba(255,90,31,0.55); box-shadow: 0 24px 80px rgba(255,90,31,0.16);">
+       <div class="absolute right-5 top-5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-black" style="background-color: var(--secondary-action);">
+        Most popular
+       </div>
+       <p class="text-sm uppercase tracking-[0.24em] text-white/55">Unlimited</p>
+       <h3 class="brand-font mt-4 text-3xl font-extrabold uppercase">$59<span class="text-lg text-white/55">/mo</span></h3>
+       <ul class="mt-6 space-y-4 text-white/75">
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--primary-action);"></i> 24/7 gym access</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--primary-action);"></i> Unlimited group classes</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--primary-action);"></i> 1 monthly coach session</li>
+       </ul><button class="primary-btn mt-8 w-full rounded-full px-5 py-4 text-sm font-extrabold uppercase tracking-[0.2em] text-black" style="background-color: var(--primary-action);"> Pick Unlimited </button>
+      </article>
+      <article class="plan-card rounded-[30px] p-7">
+       <p class="text-sm uppercase tracking-[0.24em] text-white/55">Elite</p>
+       <h3 class="brand-font mt-4 text-3xl font-extrabold uppercase">$99<span class="text-lg text-white/55">/mo</span></h3>
+       <ul class="mt-6 space-y-4 text-white/75">
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Everything in Unlimited</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Weekly personal training</li>
+        <li class="flex items-center gap-3"><i data-lucide="check" class="h-4 w-4" style="color: var(--secondary-action);"></i> Recovery lounge access</li>
+       </ul><button class="secondary-btn mt-8 w-full rounded-full border border-white/10 bg-white/5 px-5 py-4 text-sm font-bold uppercase tracking-[0.2em]"> Pick Elite </button>
+      </article>
+     </div>
+    </section>
+    <section id="results" class="mx-auto w-full max-w-7xl px-6 pb-12 pt-4 lg:px-10">
+     <div class="hero-panel rounded-[34px] p-8 sm:p-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+       <div>
+        <p class="text-sm uppercase tracking-[0.28em] text-white/55">Real momentum</p>
+        <h2 class="brand-font mt-3 text-4xl font-extrabold uppercase sm:text-5xl">Your strongest routine starts here</h2>
+        <p class="mt-5 max-w-xl text-white/72 leading-8">Join a community that values discipline, energy, and progress. This is more than a gym membership — it’s a place to build consistency and confidence.</p>
+       </div>
+       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="rounded-[24px] border border-white/10 bg-black/25 p-5">
+         <p class="text-sm uppercase tracking-[0.2em] text-white/55">Atmosphere</p>
+         <p class="mt-3 brand-font text-3xl font-extrabold" style="color: var(--primary-action);">Bold</p>
+        </div>
+        <div class="rounded-[24px] border border-white/10 bg-black/25 p-5">
+         <p class="text-sm uppercase tracking-[0.2em] text-white/55">Coaching</p>
+         <p class="mt-3 brand-font text-3xl font-extrabold" style="color: var(--secondary-action);">Smart</p>
+        </div>
+        <div class="rounded-[24px] border border-white/10 bg-black/25 p-5">
+         <p class="text-sm uppercase tracking-[0.2em] text-white/55">Results</p>
+         <p class="mt-3 brand-font text-3xl font-extrabold text-white">Real</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer class="relative z-10 mx-auto w-full max-w-7xl px-6 py-10 lg:px-10">
+    <div class="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
+     <p id="footerText" class="text-sm uppercase tracking-[0.16em] text-white/50">Iron Pulse — Strong theme, premium vibe, built to convert.</p>
+     <div class="flex items-center gap-3 text-white/55"><i data-lucide="instagram" class="h-4 w-4"></i> <i data-lucide="facebook" class="h-4 w-4"></i> <i data-lucide="youtube" class="h-4 w-4"></i>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#090909",
+      surface_color: "#151515",
+      text_color: "#f5f1e8",
+      primary_action_color: "#ff5a1f",
+      secondary_action_color: "#b8ff60",
+      font_family: "Syne",
+      font_size: 16,
+      hero_badge: "Built for strength, cardio, and confidence",
+      hero_title: "Train hard. Feel unstoppable.",
+      hero_subtitle: "Premium equipment, expert coaching, high-energy classes, and a gym atmosphere designed to keep you motivated every single day.",
+      primary_button_text: "Join now",
+      secondary_button_text: "See plans",
+      plans_title: "Choose the plan that fits your grind",
+      plans_subtitle: "Flexible options for beginners, dedicated lifters, and anyone ready to level up with a premium training experience.",
+      footer_text: "Iron Pulse — Strong theme, premium vibe, built to convert."
+    };
+
+    function applyConfig(config) {
+      const cfg = { ...defaultConfig, ...config };
+      const root = document.documentElement;
+
+      root.style.setProperty("--background-color", cfg.background_color);
+      root.style.setProperty("--surface-color", cfg.surface_color);
+      root.style.setProperty("--text-color", cfg.text_color);
+      root.style.setProperty("--primary-action", cfg.primary_action_color);
+      root.style.setProperty("--secondary-action", cfg.secondary_action_color);
+
+      document.body.style.background = `
+        radial-gradient(circle at 15% 20%, ${hexToRgba(cfg.primary_action_color, 0.18)}, transparent 26%),
+        radial-gradient(circle at 85% 15%, ${hexToRgba(cfg.secondary_action_color, 0.12)}, transparent 22%),
+        radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.05), transparent 25%),
+        linear-gradient(135deg, ${shadeColor(cfg.background_color, -18)} 0%, ${shadeColor(cfg.background_color, 8)} 45%, ${cfg.background_color} 100%)
+      `;
+      document.body.style.color = cfg.text_color;
+
+      const headingFont = `${cfg.font_family}, Syne, sans-serif`;
+      const bodyFont = `${cfg.font_family}, Manrope, sans-serif`;
+
+      document.querySelectorAll(".brand-font").forEach(el => {
+        el.style.fontFamily = headingFont;
+      });
+      document.querySelectorAll("body, p, a, button, li, span, div").forEach(el => {
+        if (!el.classList.contains("brand-font")) {
+          el.style.fontFamily = bodyFont;
+        }
+      });
+
+      const baseSize = Number(cfg.font_size) || 16;
+      const heroTitle = document.getElementById("heroTitle");
+      const heroBadge = document.getElementById("heroBadge");
+      const heroSubtitle = document.getElementById("heroSubtitle");
+      const plansTitle = document.getElementById("plansTitle");
+      const plansSubtitle = document.getElementById("plansSubtitle");
+      const footerText = document.getElementById("footerText");
+      const primaryButtonText = document.getElementById("primaryButtonText");
+      const secondaryButtonText = document.getElementById("secondaryButtonText");
+
+      heroTitle.innerHTML = formatHeroTitle(cfg.hero_title, cfg.primary_action_color);
+      heroBadge.textContent = cfg.hero_badge;
+      heroSubtitle.textContent = cfg.hero_subtitle;
+      plansTitle.textContent = cfg.plans_title;
+      plansSubtitle.textContent = cfg.plans_subtitle;
+      footerText.textContent = cfg.footer_text;
+      primaryButtonText.textContent = cfg.primary_button_text;
+      secondaryButtonText.textContent = cfg.secondary_button_text;
+
+      heroBadge.style.fontSize = `${baseSize * 0.85}px`;
+      heroSubtitle.style.fontSize = `${baseSize * 1.12}px`;
+      plansSubtitle.style.fontSize = `${baseSize * 1}px`;
+      footerText.style.fontSize = `${baseSize * 0.78}px`;
+
+      heroTitle.style.fontSize = window.innerWidth >= 1024 ? `${baseSize * 4.2}px` : (window.innerWidth >= 640 ? `${baseSize * 3.3}px` : `${baseSize * 2.7}px`);
+      plansTitle.style.fontSize = window.innerWidth >= 640 ? `${baseSize * 2.9}px` : `${baseSize * 2.2}px`;
+
+      document.querySelectorAll(".primary-btn").forEach(btn => {
+        btn.style.backgroundColor = cfg.primary_action_color;
+        btn.style.color = "#111111";
+      });
+
+      document.querySelectorAll(".secondary-btn").forEach(btn => {
+        if (btn.id === "navJoinBtn") {
+          btn.style.backgroundColor = cfg.secondary_action_color;
+          btn.style.color = "#111111";
+        }
+      });
+
+      const logoMark = document.getElementById("logoMark");
+      if (logoMark) logoMark.style.backgroundColor = cfg.primary_action_color;
+    }
+
+    function formatHeroTitle(text, accentColor) {
+      const words = (text || "").trim().split(" ");
+      if (words.length <= 1) {
+        return `<span style="color:${accentColor}">${escapeHtml(text)}</span>`;
+      }
+      const lastWord = words.pop();
+      return `${escapeHtml(words.join(" "))} <span style="color:${accentColor}">${escapeHtml(lastWord)}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, function(match) {
+        return ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[match];
+      });
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || "#000000").replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean;
+      const bigint = parseInt(full, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function shadeColor(hex, percent) {
+      const clean = (hex || "#000000").replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean;
+      let r = parseInt(full.substring(0, 2), 16);
+      let g = parseInt(full.substring(2, 4), 16);
+      let b = parseInt(full.substring(4, 6), 16);
+
+      r = Math.min(255, Math.max(0, r + Math.round((percent / 100) * 255)));
+      g = Math.min(255, Math.max(0, g + Math.round((percent / 100) * 255)));
+      b = Math.min(255, Math.max(0, b + Math.round((percent / 100) * 255)));
+
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    const primaryCta = document.getElementById("primaryCta");
+    const navJoinBtn = document.getElementById("navJoinBtn");
+
+    function scrollToPlans() {
+      const target = document.getElementById("plans");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    primaryCta.addEventListener("click", scrollToPlans);
+    navJoinBtn.addEventListener("click", scrollToPlans);
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config || defaultConfig);
+          if (window.lucide) lucide.createIcons();
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => (config.background_color || defaultConfig.background_color),
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => (config.surface_color || defaultConfig.surface_color),
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => (config.text_color || defaultConfig.text_color),
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => (config.primary_action_color || defaultConfig.primary_action_color),
+              set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+            },
+            {
+              get: () => (config.secondary_action_color || defaultConfig.secondary_action_color),
+              set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => (config.font_family || defaultConfig.font_family),
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => (config.font_size || defaultConfig.font_size),
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_badge", config.hero_badge || defaultConfig.hero_badge],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["primary_button_text", config.primary_button_text || defaultConfig.primary_button_text],
+          ["secondary_button_text", config.secondary_button_text || defaultConfig.secondary_button_text],
+          ["plans_title", config.plans_title || defaultConfig.plans_title],
+          ["plans_subtitle", config.plans_subtitle || defaultConfig.plans_subtitle],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    } else {
+      applyConfig(defaultConfig);
+    }
+
+    window.addEventListener("resize", () => {
+      const config = (window.elementSdk && window.elementSdk.config) ? window.elementSdk.config : defaultConfig;
+      applyConfig(config);
+    });
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e1f07d2168c41be',t:'MTc3NDQ1MzM5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
